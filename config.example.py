@@ -12,7 +12,10 @@ CHANNELS = [
 
 # Creator display names and aliases routed to audio-only M4A processing.
 # Every configured channel not matched here follows the video-download route.
-AUDIO_AUTHOR_MATCHES = {
+AUDIO_AUTHOR_MATCHES = set()  # Add creator names/aliases here in your local config.py.
+
+# Example only:
+# AUDIO_AUTHOR_MATCHES = {
     # "Creator Display Name",
     # "Optional Alias",
-}
+# }
