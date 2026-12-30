@@ -1,0 +1,48 @@
+name: Validate shell and embedded Python
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Bash syntax
+        run: bash -n youtube_auto_download.sh
+      - name: Compile embedded Python
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          source = Path("youtube_auto_download.sh").read_text(encoding="utf-8")
+          marker = "<<'PYTHON_SCRIPT'\n"
+          if marker not in source:
+              raise SystemExit("Cannot find embedded Python heredoc")
+          embedded = source.split(marker, 1)[1]
+          ending = "\nPYTHON_SCRIPT"
+          if ending not in embedded:
+              raise SystemExit("Cannot find embedded Python heredoc terminator")
+          embedded = embedded.rsplit(ending, 1)[0]
+          compile(embedded, "youtube_auto_download.sh::<embedded-python>", "exec")
+          print("Embedded Python syntax: OK")
+          PY
+      - name: Check public configuration template
+        run: |
+          python -m py_compile config.example.py
+          python - <<'PY'
+          import runpy
+          config = runpy.run_path("config.example.py")
+          assert config.get("CHANNELS") == [], "Public template must not contain personal subscriptions"
+          assert config.get("AUDIO_AUTHOR_MATCHES") == set(), "Public template must not contain personal author routing"
+          print("Public configuration privacy defaults: OK")
+          PY
