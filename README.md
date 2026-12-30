@@ -75,7 +75,7 @@ Clone the public repository into a directory of your choice. The example below u
 ```bash
 mkdir -p "$HOME/bin"
 cd "$HOME/bin"
-git clone https://github.com/trustps0912-ux/youtube-auto-download- .//youtube-auto-download
+git clone https://github.com/trustps0912-ux/youtube-auto-download-.git "$HOME/bin/youtube-auto-download"
 cd "$HOME/bin/youtube-auto-download"
 
 cp config.example.py config.py
