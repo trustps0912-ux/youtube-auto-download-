@@ -111,7 +111,7 @@ Run the script from the cloned directory:
 /bin/bash "$HOME/bin/youtube-auto-download/youtube_auto_download.sh"
 ```
 
-The same command can be used as the action in macOS Shortcuts. For a scheduled run, create a **Time of Day** automation in Shortcuts and set its time there. The script itself does not install a LaunchAgent or schedule jobs.
+The same command can be used as the action in macOS Shortcuts. If an existing Shortcut still points to an older clone location, update its Run Shell Script action to the new `youtube_auto_download.sh` path in this clone. For a scheduled run, create a **Time of Day** automation in Shortcuts and set its time there. The script itself does not install a LaunchAgent or schedule jobs.
 
 The existing working setup used a daily 03:00 Shortcuts automation. This time is an external scheduling choice, not a hard-coded timer inside the script.
 
