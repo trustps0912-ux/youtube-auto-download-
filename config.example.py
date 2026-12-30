@@ -14,8 +14,4 @@ CHANNELS = [
 # Every configured channel not matched here follows the video-download route.
 AUDIO_AUTHOR_MATCHES = set()  # Add creator names/aliases here in your local config.py.
 
-# Example only:
-# AUDIO_AUTHOR_MATCHES = {
-    # "Creator Display Name",
-    # "Optional Alias",
-# }
+# Example: AUDIO_AUTHOR_MATCHES = {"Creator Display Name", "Optional Alias"}
