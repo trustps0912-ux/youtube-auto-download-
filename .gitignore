@@ -17,16 +17,31 @@ run.lock
 
 # Download artifacts
 *.m4a
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+*.opus
 *.mp4
 *.mkv
 *.webm
+*.mov
+*.m4v
+*.avi
 *.vtt
 *.srt
 *.ass
 *.ssa
+*.ttml
 *.jpg
 *.jpeg
 *.png
+*.webp
+*.part
+*.ytdl
+*.aria2
+*.info.json
 
 # macOS metadata
 .DS_Store
